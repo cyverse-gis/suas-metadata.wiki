@@ -8,13 +8,11 @@ Documentation for the CyVerse sUAS metadata project.
 
 # Roadmap
 
-* [ ] Image metadata extractors for CyVerse DataStore
+* [x] Image metadata extractors for CyVerse DataStore
 
-* [ ] CyVerse JSON index design
+* [x] CyVerse JSON index design
 
 * [ ] TACC `abaco` reactors 
-
-* [ ] BisQue integration
 
 * [ ] NEON Data Portal API Integration
 
