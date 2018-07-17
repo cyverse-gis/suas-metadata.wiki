@@ -49,14 +49,27 @@ Now, type `ifconfig` again on the GPU instance.
 
 You are going to use the output of the `eth0` 
 
-## Connect X11 (XQuartz) to the instance
+## Start X11 (XQuartz) on your localhost and prepare it for HPC tunnel
 
 Open your XQuartz or X11 viewer
 
-Start a terminal and type in
+Start a terminal and type in the IP address that you got from the HPC `eth0`.
 
 ```
-xterm +
+host +XX.XXX.XXX.XX
 ```
+
+If you're successful, it should return:
+
+```
+XX.XXX.XXX.XX being added to access control list
+
+```
+
+## Connect the tunnel from the HPC to your localhost
+
+Back in the HPC terminal, type in `xterm`
+
+This should open another X11 terminal window back on your localhost
 
 https://docs.hpc.arizona.edu/display/UAHPC/Visualization
