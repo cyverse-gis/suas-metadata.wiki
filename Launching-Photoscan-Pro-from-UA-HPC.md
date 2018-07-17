@@ -1,0 +1,62 @@
+# Remote Desktop setup
+
+## Step 1: Get display variables from your localhost
+
+Open a terminal on your localhost, and type `ifconfig`
+
+You're looking for the output of `utun1` which should be the last thing returned by `ifconfig`, and looks something like this, where `X` is a number related to an IP address:
+
+```
+utun1: flags=80d1<UP,POINTOPOINT,RUNNING,NOARP,MULTICAST> mtu 1406
+	inet XX.XXX.XXX.XXX --> XX.XXX.XXX.XXX netmask 0xffffffe0 
+	nd6 options=201<PERFORMNUD,DAD>
+```
+
+Be prepared to Copy/Paste the inet address `XX.XXX.XXX.XXX` 
+
+
+## Step 2: Establish your VPN to UA HPC
+
+Using a Cisco Security Client or other VPN, connect to `vpn.hpc.arizona.edu`
+
+After your connection is made, open another terminal window (or use the same one as above - just don't lose that IP address).
+
+Make sure to use an `-X` flag if you haven't setup automatic X11 forwarding:
+
+```
+ssh -X $USER@login.ocelote.hpc.arizona.edu
+```
+
+You should now be on the login node for Ocelote.
+
+## Step 3: Request a worker node
+
+We don't want to run our jobs from the login nodes because Agisoft can dominate the CPU, and we also want to do some visualization with the GPUs.
+
+Request a GPU node using the `qsub` or a bash script:
+
+```
+qsub -I -X -N jobtest -W group_list=$GROUP -q standard -l select=1:ncpus=28:mem=168gb:ngpus=1 -l cput=1:0:0 -l walltime=1:0:0 
+```
+
+Once your node has become available you are going to export the `inet` output from Step 1, where X is a number, note that you add the `:0` to the end of the IP address here:
+
+```
+export DISPLAY=XX.XXX.XXX.XXX:0
+```
+
+Now, type `ifconfig` again on the GPU instance.
+
+You are going to use the output of the `eth0` 
+
+## Connect X11 (XQuartz) to the instance
+
+Open your XQuartz or X11 viewer
+
+Start a terminal and type in
+
+```
+xterm +
+```
+
+https://docs.hpc.arizona.edu/display/UAHPC/Visualization
