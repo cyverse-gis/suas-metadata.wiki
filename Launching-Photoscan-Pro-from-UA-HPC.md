@@ -39,17 +39,19 @@ Request a GPU node using the `qsub` or a bash script:
 qsub -I -X -N jobtest -W group_list=$GROUP -q standard -l select=1:ncpus=28:mem=168gb:ngpus=1 -l cput=1:0:0 -l walltime=1:0:0 
 ```
 
-Once your node has become available you are going to export the `inet` output from Step 1, where X is a number, note that you add the `:0` to the end of the IP address here:
+## Step 4: Start the tunnel on the HPC side
+
+Now you're going to use the `inet XX.XXX.XXX.XXX` output from Step 1. Note that you must add the `:0` to the end of the IP address here:
 
 ```
 export DISPLAY=XX.XXX.XXX.XXX:0
 ```
 
-Now, type `ifconfig` again on the GPU instance.
+Now, type `ifconfig` again on the GPU instance terminal.
 
-You are going to use the output of the `eth0` 
+You are going to Copy/Paste the `inet XX.XXX.XXX.XXX` output of the `eth0` section for the next step.
 
-## Start X11 (XQuartz) on your localhost and prepare it for HPC tunnel
+## Step 5: Start X11 (XQuartz) on your localhost and prepare it for HPC tunnel
 
 Open your XQuartz or X11 viewer
 
@@ -66,7 +68,7 @@ XX.XXX.XXX.XX being added to access control list
 
 ```
 
-## Connect the tunnel from the HPC to your localhost
+## Step 6: Connect the tunnel from the HPC to your localhost
 
 Back in the HPC terminal, type in `xterm`
 
