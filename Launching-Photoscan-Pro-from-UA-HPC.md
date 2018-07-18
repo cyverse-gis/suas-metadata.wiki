@@ -75,3 +75,10 @@ Back in the HPC terminal, type in `xterm`
 This should open another X11 terminal window back on your localhost
 
 https://docs.hpc.arizona.edu/display/UAHPC/Visualization
+
+## Step 7: Load Photoscan dependencies
+
+```
+module load cuda80/gdk
+module load photoscan-pro/1
+```
