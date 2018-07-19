@@ -82,3 +82,9 @@ https://docs.hpc.arizona.edu/display/UAHPC/Visualization
 module load cuda80/gdk
 module load photoscan-pro/1
 ```
+
+## Step 8: Turbo VNC setup
+
+https://www.vscentrum.be/client/multiplatform/turbovnc
+
+https://virtualgl.org/vgldoc/2_1_3/
