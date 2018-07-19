@@ -1,4 +1,4 @@
-# Remote Desktop setup
+# Remote Desktop setup for Mac OS X
 
 ## Step 1: Get display variables from your localhost
 
