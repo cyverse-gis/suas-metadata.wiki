@@ -20,11 +20,7 @@ Download the following packages for the server:
 * The .deb package for VirtualGL on [sourceforge](http://sourceforge.net/projects/virtualgl/files/)
 * The .deb package for TurboVNC on [sourceforge](http://sourceforge.net/projects/turbovnc/files/)
 
-```
-
-```
-
-# Remote Desktop setup for Mac OS X
+# Remote Desktop setup for Mac OS X or Ubuntu Linux
 
 ## Step 1: Establish your VPN to UA HPC
 
@@ -72,7 +68,7 @@ Start VirtualGL on the GPU node (server).
 vncserver
 ```
 
-The output should look something like:
+The output should look something like this:
 
 ```
 [yourname@nodeid ~]$ vncserver
@@ -95,32 +91,16 @@ Run TurboVNC's `vncviewer` with the following:
 ```
 
 This should cause TurboVNC to open on your localhost, using the same display output that started on the remote display, in this case, `nodeid:1`
-
  
-## Step 5: Start X11 (XQuartz) on your localhost and prepare it for HPC tunnel
+## Step 5: Start your program on the Server
 
-Open your XQuartz or X11 viewer
-
-Start a terminal and type in the IP address that you got from the HPC `eth0`.
+Either in the same terminal you started `vncserver` or a new terminal on the same GPU node
 
 ```
-host +XX.XXX.XXX.XX
+vncviewer -display localhost:50.0 ./photoscan-pro/photoscan.sh
 ```
 
-If you're successful, it should return:
-
-```
-XX.XXX.XXX.XX being added to access control list
-
-```
-
-## Step 6: Connect the tunnel from the HPC to your localhost
-
-Back in the HPC terminal, type in `xterm`
-
-This should open another X11 terminal window back on your localhost
 
 https://docs.hpc.arizona.edu/display/UAHPC/Visualization
 
 
-## Step 8: Turbo VNC setup
