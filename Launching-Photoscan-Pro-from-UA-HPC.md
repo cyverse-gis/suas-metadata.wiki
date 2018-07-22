@@ -75,10 +75,10 @@ The output should look something like this:
 ```
 [yourname@nodeid ~]$ vncserver
 
-Desktop 'TurboVNC: i16n2:1 (yourname)' started on display nodeid:1
+Desktop 'TurboVNC: <nodeid>:1 (yourname)' started on display <nodeid>:1
 
 Starting applications specified in /home/u6/yourname/.vnc/xstartup.turbovnc
-Log file is /home/u6/yourname/.vnc/nodeid:1.log
+Log file is /home/u6/yourname/.vnc/<nodeid>:1.log
 
 ```
 
@@ -104,4 +104,3 @@ vncviewer -display localhost:50.0 ./photoscan-pro/photoscan.sh
 
 
 https://docs.hpc.arizona.edu/display/UAHPC/Visualization
-
