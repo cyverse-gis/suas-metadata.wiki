@@ -8,7 +8,6 @@ To connect a desktop visualization to the GPU instances running on the HPC we ne
 
 ## Install VirtualGL and TurboVNC
 
-
 https://www.vscentrum.be/client/multiplatform/turbovnc
 
 https://virtualgl.org/vgldoc/2_1_3/
@@ -27,22 +26,7 @@ Download the following packages for the server:
 
 # Remote Desktop setup for Mac OS X
 
-## Step 1: Get display variables from your localhost
-
-Open a terminal on your localhost, and type `ifconfig`
-
-You're looking for the output of `utun1` which should be the last thing returned by `ifconfig`, and looks something like this, where `X` is a number related to an IP address:
-
-```
-utun1: flags=80d1<UP,POINTOPOINT,RUNNING,NOARP,MULTICAST> mtu 1406
-	inet XX.XXX.XXX.XXX --> XX.XXX.XXX.XXX netmask 0xffffffe0 
-	nd6 options=201<PERFORMNUD,DAD>
-```
-
-Be prepared to Copy/Paste the inet address `XX.XXX.XXX.XXX` 
-
-
-## Step 2: Establish your VPN to UA HPC
+## Step 1: Establish your VPN to UA HPC
 
 Using a Cisco Security Client or other VPN, connect to `vpn.hpc.arizona.edu`
 
@@ -56,28 +40,63 @@ ssh -X $USER@login.ocelote.hpc.arizona.edu
 
 You should now be on the login node for Ocelote.
 
-## Step 3: Request a worker node
+## Step 2: Request a worker node
 
 We don't want to run our jobs from the login nodes because Agisoft can dominate the CPU, and we also want to do some visualization with the GPUs.
 
-Request a GPU node using the `qsub` or a bash script:
+Request a GPU node using the `qsub` or a bash script where `<yourgroup>` is the name of your HPC group.
 
 ```
-qsub -I -X -N jobtest -W group_list=$GROUP -q standard -l select=1:ncpus=28:mem=168gb:ngpus=1 -l cput=1:0:0 -l walltime=1:0:0 
+qsub -I -X -N jobtest -W group_list=<yourgroup> -q standard -l select=1:ncpus=28:mem=168gb:ngpus=1 -l cput=1:0:0 -l walltime=1:0:0 
 ```
 
-## Step 4: Start the tunnel on the HPC side
-
-Now you're going to use the `inet XX.XXX.XXX.XXX` output from Step 1. Note that you must add the `:0` to the end of the IP address here:
+After a moment something like the folowing will be returned:
 
 ```
-export DISPLAY=XX.XXX.XXX.XXX:0
+qsub: waiting for job 1320295.head1.cm.cluster to start
+qsub: job 1320295.head1.cm.cluster ready
 ```
 
-Now, type `ifconfig` again on the GPU instance terminal.
+After the node starts load these two modules
 
-You are going to Copy/Paste the `inet XX.XXX.XXX.XXX` output of the `eth0` section for the next step.
+```
+module load cuda80/gdk
+module load photoscan-pro/1
+```
 
+## Step 3: Start a VirtualGL server
+
+Start VirtualGL on the GPU node (server). 
+
+```
+vncserver
+```
+
+The output should look something like:
+
+```
+[yourname@nodeid ~]$ vncserver
+
+Desktop 'TurboVNC: i16n2:1 (yourname)' started on display nodeid:1
+
+Starting applications specified in /home/u6/yourname/.vnc/xstartup.turbovnc
+Log file is /home/u6/yourname/.vnc/nodeid:1.log
+
+```
+
+## Step 4: Start a `ssh` tunnel from your localhost to the HPC
+
+On your localhost (client) start a new terminal window.
+
+Run TurboVNC's `vncviewer` with the following:
+
+```
+ . /opt/TurboVNC/bin/vncviewer -via yourname@login.ocelote.hpc.arizona.edu localhost:1
+```
+
+This should cause TurboVNC to open on your localhost, using the same display output that started on the remote display, in this case, `nodeid:1`
+
+ 
 ## Step 5: Start X11 (XQuartz) on your localhost and prepare it for HPC tunnel
 
 Open your XQuartz or X11 viewer
@@ -103,11 +122,5 @@ This should open another X11 terminal window back on your localhost
 
 https://docs.hpc.arizona.edu/display/UAHPC/Visualization
 
-## Step 7: Load Photoscan dependencies
-
-```
-module load cuda80/gdk
-module load photoscan-pro/1
-```
 
 ## Step 8: Turbo VNC setup
