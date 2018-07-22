@@ -26,7 +26,7 @@ Download the following packages for the server:
 
 Using a Cisco Security Client or other VPN, connect to `vpn.hpc.arizona.edu`
 
-After your connection is made, open another terminal window (or use the same one as above - just don't lose that IP address).
+After your connection is made, open a terminal window.
 
 Make sure to use an `-X` flag if you haven't setup automatic X11 forwarding:
 
@@ -59,6 +59,8 @@ After the node starts load these two modules
 module load cuda80/gdk
 module load photoscan-pro/1
 ```
+
+**NOTE** You can `ssh` to the GPU node by using the `ssh -X <userid>@<nodeid>.ocelote.hpc.arizona.edu` where <nodeid> is a five or six character id, e.g. `i16n2`
 
 ## Step 3: Start a VirtualGL server
 
@@ -102,5 +104,4 @@ vncviewer -display localhost:50.0 ./photoscan-pro/photoscan.sh
 
 
 https://docs.hpc.arizona.edu/display/UAHPC/Visualization
-
 
