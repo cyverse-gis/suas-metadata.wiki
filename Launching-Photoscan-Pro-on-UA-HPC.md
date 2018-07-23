@@ -73,7 +73,7 @@ vncserver
 The output should look something like this:
 
 ```
-[yourname@nodeid ~]$ vncserver
+[yourname@nodeid ~]$ vncserver -geometry 1920x1080 
 
 Desktop 'TurboVNC: <nodeid>:1 (yourname)' started on display <nodeid>:1
 
@@ -89,7 +89,8 @@ On your localhost (client) start a new terminal window.
 Run TurboVNC's `vncviewer` with the following:
 
 ```
- . /opt/TurboVNC/bin/vncviewer -via yourname@login.ocelote.hpc.arizona.edu localhost:1
+ /opt/TurboVNC/bin/vncviewer -via <username>@<nodeid##>.ocelote.hpc.arizona.edu localhost:1
+
 ```
 
 This should cause TurboVNC to open on your localhost, using the same display output that started on the remote display, in this case, `nodeid:1`
@@ -99,7 +100,7 @@ This should cause TurboVNC to open on your localhost, using the same display out
 Either in the same terminal you started `vncserver` or a new terminal on the same GPU node
 
 ```
-vncviewer -display localhost:50.0 ./photoscan-pro/photoscan.sh
+vncviewer photoscan.sh
 ```
 
 
