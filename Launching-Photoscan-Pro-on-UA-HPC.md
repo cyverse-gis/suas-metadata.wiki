@@ -100,7 +100,7 @@ This should cause TurboVNC to open on your localhost, using the same display out
 Either in the same terminal you started `vncserver` or a new terminal on the same GPU node
 
 ```
-vncviewer photoscan.sh
+vglrun -c 0 photoscan.sh
 ```
 
 
