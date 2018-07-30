@@ -134,6 +134,12 @@ In the above example it is 10.0. Using that while launching the photoscan applic
 vglrun -d localhost:10.0 photoscan.sh
 ```
 
+NOTE: It is also a good idea to test if your vgl environment is clean by testing sample applications, before launching the photoscan application. For doing so use the following commands:
+```
+vglrun -d :10.0 glxgears
+```
+The above command should pop up another window with gears!
+
 tps://docs.hpc.arizona.edu/display/UAHPC/Visualization
 
 
