@@ -102,8 +102,8 @@ Either in the same terminal you started `vncserver` or a new terminal on the sam
 ```
 vglrun -c 0 photoscan.sh
 ```
-
+##Running the photoscan application
 
 https://docs.hpc.arizona.edu/display/UAHPC/Visualization
 
-##Running the photoscan application
+
