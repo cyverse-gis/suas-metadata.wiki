@@ -57,7 +57,7 @@ After the node starts load these two modules
 
 ```
 module load cuda80/gdk
-module load photoscan-pro/1
+module load photoscan-pro/1/1.4.3 
 ```
 
 **NOTE** You can `ssh` to the GPU node by using the `ssh -X <userid>@<nodeid>.ocelote.hpc.arizona.edu` where <nodeid> is a five or six character id, e.g. `i16n2`
@@ -124,6 +124,16 @@ vncconfig -iconic &
 
 twm &
 ```
-https://docs.hpc.arizona.edu/display/UAHPC/Visualization
+Once the TurboVnc is configured correctly, we can see a terminal where we can launch our opengl application. Before launching we have to note the display number of the current node on hpc using this command:
+```
+echo $DISPLAY
+localhost:10.0
+```
+In the above example it is 10.0. Using that while launching the photoscan application with the following command:
+```
+vglrun -d localhost:10.0 photoscan.sh
+```
+
+tps://docs.hpc.arizona.edu/display/UAHPC/Visualization
 
 
