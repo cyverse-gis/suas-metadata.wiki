@@ -104,6 +104,26 @@ vglrun -c 0 photoscan.sh
 ```
 ## Running the photoscan application
 
+Since the VGL application such as Agisoft Photoscan needs to run in the VNCServer window, we need to configure the TurboVNC such that it starts a remote terminal for us to run the application. We would have to edit this particular script using the command: sudo vi  ~/.vnc/xstartup
+
+The contents of the script should be
+
+#!/bin/sh
+
+# Uncomment the following two lines for normal desktop:
+# unset SESSION_MANAGER
+# exec /etc/X11/xinit/xinitrc
+
+[ -x /etc/vnc/xstartup ] && exec /etc/vnc/xstartup
+[ -r $HOME/.Xresources ] && xrdb $HOME/.Xresources
+xsetroot -solid grey
+vncconfig -iconic &
+/usr/bin/xterm -geometry 80x24+10+10 -ls -title "xterm" &   
+
+/usr/bin/xterm -geometry 80x24+200+200 -ls -T "xterm" &   
+
+twm &
+
 https://docs.hpc.arizona.edu/display/UAHPC/Visualization
 
 
