@@ -105,3 +105,5 @@ vglrun -c 0 photoscan.sh
 
 
 https://docs.hpc.arizona.edu/display/UAHPC/Visualization
+
+##Running the photoscan application
