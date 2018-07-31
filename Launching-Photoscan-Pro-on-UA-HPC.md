@@ -104,9 +104,10 @@ vglrun -c 0 photoscan.sh
 ```
 ## Running the photoscan application
 
-Since the VGL application such as Agisoft Photoscan needs to run in the VNCServer window, we need to configure the TurboVNC such that it starts a remote terminal for us to run the application. We would have to edit this particular script using the command: sudo vi  ~/.vnc/xstartup
+Since the VGL application such as Agisoft Photoscan needs to run in the VNCServer window, we need to configure the TurboVNC such that it starts a remote terminal for us to run the application. We would have to edit this particular script using our favorite editor: `sudo vi  ~/.vnc/xstartup` or `sudo nano ~/.vnc/xstartup`
 
-The contents of the script should be edited as below:
+The contents of `xstartup` should be edited as below:
+
 ```
 #!/bin/sh
 
@@ -124,22 +125,28 @@ vncconfig -iconic &
 
 twm &
 ```
+
 Once the TurboVnc is configured correctly, we can see a terminal where we can launch our opengl application. Before launching we have to note the display number of the current node on hpc using this command:
+
 ```
 echo $DISPLAY
 localhost:10.0
 ```
-In the above example it is 10.0. Using that while launching the photoscan application with the following command:
+
+In the above example it is `localhost:10.0`. Using that while launching the `photoscan.sh` application with the following command:
+
 ```
 vglrun -d localhost:10.0 photoscan.sh
 ```
 
-NOTE: It is also a good idea to test if your vgl environment is clean by testing sample applications, before launching the photoscan application. For doing so use the following commands:
+**NOTE: It is also a good idea to test if your `vgl` environment is clean by testing sample applications, before launching the photoscan application.**
+
+For doing so use the following commands:
+
 ```
 vglrun -d :10.0 glxgears
 ```
+
 The above command should pop up another window with gears!
 
-tps://docs.hpc.arizona.edu/display/UAHPC/Visualization
-
-
+[UA HPC Visualization](https://docs.hpc.arizona.edu/display/UAHPC/Visualization)
