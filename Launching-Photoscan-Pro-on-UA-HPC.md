@@ -112,7 +112,6 @@ The content of `xstartup` should be as below:
 
 ```
 #!/bin/sh
-
 # Uncomment the following two lines for normal desktop:
 # unset SESSION_MANAGER
 # exec /etc/X11/xinit/xinitrc
@@ -121,11 +120,13 @@ The content of `xstartup` should be as below:
 [ -r $HOME/.Xresources ] && xrdb $HOME/.Xresources
 xsetroot -solid grey
 vncconfig -iconic &
-/usr/bin/xterm -geometry 80x24+10+10 -ls -title "xterm" &   
-
-/usr/bin/xterm -geometry 80x24+200+200 -ls -T "xterm" &   
-
 twm &
+x-terminal-emulator -geometry 80x24+10+10 -ls -title "$VNCDESKTOP Desktop" &
+x-window-manager &
+gnome-panel &
+gnome-settings-daemon &
+metacity &
+nautilus &
 ```
 
 Once the `xstartup` is configured we will launch TurboVNC on our localhost
