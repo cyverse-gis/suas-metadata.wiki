@@ -62,7 +62,7 @@ module load photoscan-pro/1/1.4.3
 
 **NOTE** You can `ssh` to the GPU node by using the `ssh -X <userid>@<nodeid>.ocelote.hpc.arizona.edu` where <nodeid> is a five or six character id, e.g. `i16n2`
 
-## Step 3: Start a VirtualGL server
+## Step 3: Start VirtualGL on the worker node
 
 Start VirtualGL on the GPU node (server). 
 
@@ -73,13 +73,12 @@ vncserver
 The output should look something like this:
 
 ```
-[yourname@nodeid ~]$ vncserver -geometry 1920x1080 
+[yourname@nodeid ~]$ vncserver
 
 Desktop 'TurboVNC: <nodeid>:1 (yourname)' started on display <nodeid>:1
 
 Starting applications specified in /home/u6/yourname/.vnc/xstartup.turbovnc
 Log file is /home/u6/yourname/.vnc/<nodeid>:1.log
-
 ```
 
 ## Step 4: Start a `ssh` tunnel from your localhost to the HPC
@@ -95,18 +94,21 @@ Run TurboVNC's `vncviewer` with the following:
 
 This should cause TurboVNC to open on your localhost, using the same display output that started on the remote display, in this case, `nodeid:1`
  
-## Step 5: Start your program on the Server
+## Step 5: Start Photoscan on the Server
 
 Either in the same terminal you started `vncserver` or a new terminal on the same GPU node
 
 ```
 vglrun -c 0 photoscan.sh
 ```
-## Running the photoscan application
 
-Since the VGL application such as Agisoft Photoscan needs to run in the VNCServer window, we need to configure the TurboVNC such that it starts a remote terminal for us to run the application. We would have to edit this particular script using our favorite editor: `sudo vi  ~/.vnc/xstartup` or `sudo nano ~/.vnc/xstartup`
+## Editing `xstartup`
 
-The contents of `xstartup` should be edited as below:
+To run remotely, Photoscan must be run in the TurboVNC window. First we need to configure the TurboVNC such that it starts a remote terminal for us to run the application. We're going to modify the `xstartup` file in the hidden `.vnc` folder
+
+With your favorite editor, `sudo vi  ~/.vnc/xstartup` or `sudo nano ~/.vnc/xstartup`
+
+The content of `xstartup` should be as below:
 
 ```
 #!/bin/sh
@@ -126,25 +128,27 @@ vncconfig -iconic &
 twm &
 ```
 
-Once the TurboVnc is configured correctly, we can see a terminal where we can launch our opengl application. Before launching we have to note the display number of the current node on hpc using this command:
+Once the `xstartup` is configured we will launch TurboVNC on our localhost
+
+Before launching Photoscan note the display number of the current node on hpc using this command:
 
 ```
 echo $DISPLAY
-localhost:10.0
+localhost:50.0
 ```
 
-In the above example it is `localhost:10.0`. Using that while launching the `photoscan.sh` application with the following command:
+In the above example it is `localhost:50.0`. Using that while launching the `photoscan.sh` application with the following command:
 
 ```
-vglrun -d localhost:10.0 photoscan.sh
+vglrun -d localhost:50.0 photoscan.sh
 ```
 
-**NOTE: It is also a good idea to test if your `vgl` environment is clean by testing sample applications, before launching the photoscan application.**
+**NOTE: It is also a good idea to test your `vgl` environment.**
 
 For doing so use the following commands:
 
 ```
-vglrun -d :10.0 glxgears
+vglrun -d localhost:10.0 glxgears
 ```
 
 The above command should pop up another window with gears!
