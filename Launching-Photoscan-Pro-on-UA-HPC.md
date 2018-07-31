@@ -94,13 +94,7 @@ Run TurboVNC's `vncviewer` with the following:
 
 This should cause TurboVNC to open on your localhost, using the same display output that started on the remote display, in this case, `nodeid:1`
  
-## Step 5: Start Photoscan on the Server
-
-Either in the same terminal you started `vncserver` or a new terminal on the same GPU node
-
-```
-vglrun -c 0 photoscan.sh
-```
+## Step 5: Configure the Server
 
 ## Editing `xstartup`
 
@@ -129,7 +123,9 @@ metacity &
 nautilus &
 ```
 
-or
+or 
+
+**THIS SOLUTION WORKS ON MY LOCAL BOX**
 
 ```
 #!/bin/sh
@@ -187,5 +183,13 @@ vglrun -d localhost:10.0 glxgears
 ```
 
 The above command should pop up another window with gears!
+
+## Step 6: start Photoscan
+
+Either in the same terminal you started `vncserver` or a new terminal on the same GPU node
+
+```
+vglrun -c 0 photoscan.sh
+``` 
 
 [UA HPC Visualization](https://docs.hpc.arizona.edu/display/UAHPC/Visualization)
