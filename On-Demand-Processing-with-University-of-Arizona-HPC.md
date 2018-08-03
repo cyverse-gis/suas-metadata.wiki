@@ -20,3 +20,6 @@ I do this individually in notebook cells which call Bash using the `!` at the st
 !~/photoscan-pro/photoscan.sh -r ~/photoscan-pro/scripts/do_the_thing.py
 ```
 
+## Batch processing 
+
+To run very large jobs, I want to submit each process step to a different node on the HPC. This requires a specific job submission `.sh` file or system `qsub` command.
