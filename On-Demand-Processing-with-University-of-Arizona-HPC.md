@@ -10,11 +10,13 @@ You can work on these scripts by starting an instance of [Photoscan using TurboV
 
 ## Jupyter Notebook-based processing
 
-On Demand, I can execute pre-written Python scripts which call Photoscan from a Jupyter notebook. 
+I can execute pre-written Python scripts which call the Photoscan executable from a Jupyter notebook.
+
+Python scripts need to be in the Photoscan home e.g. `~/photoscan-pro/scripts` directory 
 
 I do this individually in notebook cells which call Bash using the `!` at the start of each line for Python notebooks:
 
 ```
-!~/photoscan-pro/photoscan.sh -r ~/photoscan-scripts/script.py
+!~/photoscan-pro/photoscan.sh -r ~/photoscan-pro/scripts/do_the_thing.py
 ```
 
