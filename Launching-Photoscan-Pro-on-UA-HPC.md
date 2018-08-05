@@ -117,10 +117,6 @@ vncconfig -iconic &
 twm &
 x-terminal-emulator -geometry 80x24+10+10 -ls -title "$VNCDESKTOP Desktop" &
 x-window-manager &
-gnome-panel &
-gnome-settings-daemon &
-metacity &
-nautilus &
 ```
 
 or 
@@ -147,12 +143,6 @@ fi
 ;;
 esac
 fi
-# if [ -x /etc/X11/xinit/xinitrc ]; then
-# exec /etc/X11/xinit/xinitrc
-# fi
-# if [ -f /etc/X11/xinit/xinitrc ]; then
-# exec sh /etc/X11/xinit/xinitrc
-# fi
 [ -r $HOME/.Xresources ] && xrdb $HOME/.Xresources
 xsetroot -solid grey
 xterm -geometry 80x24+10+10 -ls -title "$VNCDESKTOP Desktop" &
