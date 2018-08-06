@@ -20,7 +20,7 @@ Download the following packages for the server:
 * The .deb package for VirtualGL on [sourceforge](http://sourceforge.net/projects/virtualgl/files/)
 * The .deb package for TurboVNC on [sourceforge](http://sourceforge.net/projects/turbovnc/files/)
 
-# Remote Desktop setup for Mac OS X or Ubuntu Linux
+# Connecting the Remote Desktop setup for Mac OS X or Ubuntu Linux
 
 ## Step 1: Establish your VPN to UA HPC
 
@@ -60,9 +60,20 @@ module load cuda80/gdk
 module load photoscan-pro/1/1.4.3 
 ```
 
+## Step 3a: Run with a Singularity Container
+
+We have built a Singularity container using NVIDIA's container runtime with Singularity v2.6.0 which introduced the `--nv` flag for NVIDIA. 
+
+By launching a virtual Xfce 4 desktop you can workin Photoscan on a GPU node. 
+
+```
+module load singularity
+singularity exec turbovnc-nvidia.simg vncserver -xstartup ~/.vnc/xstartup -geometry 1920x1080 -dpi 128
+```
+
 **NOTE** You can `ssh` to the GPU node by using the `ssh -X <userid>@<nodeid>.ocelote.hpc.arizona.edu` where <nodeid> is a five or six character id, e.g. `i16n2`
 
-## Step 3: Start VirtualGL on the worker node
+## Step 3b: Start VirtualGL directly on the worker node
 
 Start VirtualGL on the GPU node (server). 
 
@@ -96,7 +107,7 @@ This should cause TurboVNC to open on your localhost, using the same display out
  
 ## Step 5: Configure the Server
 
-## Editing `xstartup`
+## Editing `~/.vnc/xstartup`
 
 To run remotely, Photoscan must be run in the TurboVNC window. First we need to configure the TurboVNC such that it starts a remote terminal for us to run the application. We're going to modify the `xstartup` file in the hidden `.vnc` folder
 
