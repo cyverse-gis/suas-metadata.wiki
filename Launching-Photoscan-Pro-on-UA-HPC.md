@@ -10,7 +10,7 @@ To connect a desktop visualization to the GPU instances running on the HPC we ne
 
 https://www.vscentrum.be/client/multiplatform/turbovnc
 
-https://virtualgl.org/vgldoc/2_1_3/
+https://virtualgl.org/
 
 [Ubuntu installation instructions](https://gist.github.com/cyberang3l/422a77a47bdc15a0824d5cca47e64ba2)
 
