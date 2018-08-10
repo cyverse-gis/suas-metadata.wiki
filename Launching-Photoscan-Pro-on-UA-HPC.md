@@ -62,16 +62,17 @@ module load photoscan-pro/1/1.4.3
 
 ## Step 3a: Run with a Singularity Container
 
-We have built a Singularity container using NVIDIA's container runtime with Singularity v2.6.0 which introduced the `--nv` flag for NVIDIA. 
+We have built a [Singularity container](https://github.com/tyson-swetnam/turbovnc-singularity) using NVIDIA's container runtime with Singularity v2.6.0 which introduced the `--nv` flag for NVIDIA. 
 
 By launching a virtual Xfce 4 desktop you can workin Photoscan on a GPU node. 
 
 ```
 module load singularity
-singularity exec turbovnc-nvidia.simg vncserver -xstartup ~/.vnc/xstartup -geometry 1920x1080 -dpi 128
+singularity pull -name turbovnc-ubuntu16.simg shub://tyson-swetnam/turbovnc-singularity
+singularity run --nv turbovnc-ubuntu16.simg 
 ```
 
-**NOTE** You can `ssh` to the GPU node by using the `ssh -X <userid>@<nodeid>.ocelote.hpc.arizona.edu` where <nodeid> is a five or six character id, e.g. `i16n2`
+**NOTE** You can `ssh` directly to the GPU node by using the `ssh -X <userid>@<nodeid>.ocelote.hpc.arizona.edu` where <nodeid> is a five or six character id, e.g. `i16n2`
 
 ## Step 3b: Start VirtualGL directly on the worker node
 
@@ -99,11 +100,11 @@ On your localhost (client) start a new terminal window.
 Run TurboVNC's `vncviewer` with the following:
 
 ```
- /opt/TurboVNC/bin/vncviewer -via <username>@<nodeid##>.ocelote.hpc.arizona.edu localhost:1
+ /opt/TurboVNC/bin/vncviewer -via <username>@<nodeid##>.ocelote.hpc.arizona.edu
 
 ```
 
-This should cause TurboVNC to open on your localhost, using the same display output that started on the remote display, in this case, `nodeid:1`
+This should cause TurboVNC to open on your localhost, using the same display output that started on the remote display, in this case, `nodeid:1`, you can also use `localhost:1` where `1` is the port that `vncserver` was launched from.
  
 ## Step 5: Configure the Server
 
