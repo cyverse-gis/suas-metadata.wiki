@@ -194,4 +194,16 @@ Either in the same terminal you started `vncserver` or a new terminal on the sam
 vglrun -c 0 photoscan.sh
 ``` 
 
+### Step 7: Mounting the `/xdisk` 
+
+If you want to work on Photoscan from your local workstation, but utilize the HPC, you will need to do a couple of things.
+
+First, you need to move your images to the HPC file system. This is best placed in the `/xdisk/username` space.
+
+Next, you need to mount the remote file system to your localhost so that it can see the files you want to process on the HPC
+
+```
+sshfs -o sshfs_debug tswetnam@filexfer.hpc.arizona.edu:/xdisk/tswetnam /xdisk/tswetnam
+```
+
 [UA HPC Visualization](https://docs.hpc.arizona.edu/display/UAHPC/Visualization)
