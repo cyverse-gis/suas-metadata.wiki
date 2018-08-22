@@ -138,7 +138,7 @@ waiting for incoming connections...waiting for incoming connections...
 
 ```
 
-Step 4: Connecting your GUI to the Server
+# Step 4: Connecting your GUI to the Server
 
 You probably want to run Photoscan graphically from your Desktop, or from a Remote Desktop. That way you can actually see what the models look like that you're generating.
 
@@ -159,6 +159,8 @@ If you're going to use multiple GPU nodes, you can turn on **Fine-level Task Dis
 # Step 5: Mounting the `/xdisk` 
 
 To work on data with the Photoscan-Pro Network configuration, your data must be on a shared file system.
+
+If you haven'd done so, [create your `/xdisk`](https://docs.hpc.arizona.edu/display/UAHPC/Using+xdisk)
 
 In our example, we're using the UA HPC's `/xdisk` 
 
