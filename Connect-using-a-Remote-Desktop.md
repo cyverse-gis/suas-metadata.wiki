@@ -1,4 +1,4 @@
-# Setting up VirtualGL and TurboVNC 
+# Setting up VirtualGL and TurboVNC for Linux
 
 To connect a desktop visualization to the GPU instances running on the HPC we need to set up a couple of programs on our localhost (client) machines first.
 
