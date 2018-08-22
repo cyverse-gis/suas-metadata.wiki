@@ -42,16 +42,20 @@ Note, from the Bastion you must choose connect to the Ocelote option with the `-
 ocelote -X
 ```
 
-## Step 2: Request a worker node
+# Step 2: Request a Small Server Worker node
 
 We don't want to run our jobs from the login nodes because Agisoft dominates the CPU and RAM.
 
-Request a GPU node using the `qsub` or a bash script where `<yourgroup>` is the name of your HPC group.
+We are going to request a couple of different types of nodes. 
 
-`cput` is the number of hours multiplied by the number of cores, e.g. 28 cores x 10 hours = 280 hours of CPU time.
+First, we need a basic node with only 1 or 2 CPU and about 16 GB of RAM to run the Agisoft Network Server.
+
+This server will orchestrate the jobs between the Graphic User Interface running in a remote desktop, and the headless GPU worker nodes.
+
+Note, I'm selecting the `-q standard` priority job queue. We cannot risk this server node being taken away by the scheduler (by a higher priority job request) during network processing.
 
 ```
-qsub -I -X -N jobtest -W group_list=<yourgrouphere> -q standard -l select=1:ncpus=28:mem=168gb:ngpus=1 -l cput=280:0:0 -l walltime=4:0:0 
+qsub -X -I -N photoscan-server-node-1 -m bea -W group_list=<yourgrouname> -q standard -l select=1:ncpus=2:mem=16gb -l cput=48:0:0 -l walltime=24:0:0
 ```
 
 After a moment something like the folowing will be returned:
@@ -59,32 +63,95 @@ After a moment something like the folowing will be returned:
 ```
 qsub: waiting for job 1320295.head1.cm.cluster to start
 qsub: job 1320295.head1.cm.cluster ready
+[username@i8n21 ~]$
 ```
 
-After the node starts load Photoscan-Pro
+**IMPORTANT: note in this example, the job is on node `i8n21` - this is a unique name for your job and the name of the Server node that all of your other GPU and Remote Desktop nodes are going to connect back to.** 
+
+At this point you need to load the license server and Photoscan-Pro installation in the shared modules.
 
 ```
 module load photoscan-pro/1/1.4.3 
 ```
 
-Step 3: start Photoscan-Pro
-
-Either in the same terminal you started `vncserver` or a new terminal on the same GPU node
+Last, start Photoscan as a headless Server process (we're going to connect graphically to this server using our Remote Desktop)
 
 ```
-vglrun -c 0 photoscan.sh
-``` 
-
-### Step 7: Mounting the `/xdisk` 
-
-If you want to work on Photoscan from your local workstation, but utilize the HPC, you will need to do a couple of things.
-
-First, you need to move your images to the HPC file system. This is best placed in the `/xdisk/username` space.
-
-Next, you need to mount the remote file system to your localhost so that it can see the files you want to process on the HPC
+photoscan.sh --server --dispatch i8n21.ocelote.hpc.arizona.edu --control i8n21.hpc.arizona.edu --root /xdisk/$USER
+```
+If successful, you should see verbose output which looks like this:
 
 ```
-sshfs -o sshfs_debug tswetnam@filexfer.hpc.arizona.edu:/xdisk/tswetnam /xdisk/tswetnam
+Starting Network Server
+Agisoft PhotoScan Professional Version: 1.4.3 build 6488 (64 bit)
+Platform: Linux
+CPU: Intel(R) Xeon(R) CPU E5-2695 v3 @ 2.30GHz (server)
+CPU family: 6 model: 63 signature: 306F2h
+RAM: 188.6 GB
+binding socket: family=AF_INET (IPv4) type=SOCK_STREAM protocol=IPPROTO_TCP
+binding socket: family=AF_INET (IPv4) type=SOCK_STREAM protocol=IPPROTO_TCP
+waiting for incoming connections...waiting for incoming connections...
+```
+Congratulations, you're 1/3 of the way there!
+
+# Step 3: Request GPU worker node(s)
+
+Repeat Step #1, you're going to need to `ssh -X` into the HPC with a new connection.
+
+This time, you're going to request a GPU node using the `qsub` or a bash script where `<yourgroup>` is the name of your HPC group.
+
+`cput` is the number of hours multiplied by the number of cores, e.g. 28 cores x 10 hours = 280 hours of CPU time.
+
+`-q windfall` is the un-charged priority queue, this will not cost you any hours on your monthly allocation. Unless you're in a real time crunch to get your models built, `windfall` should be used. 
+
+```
+qsub -I -X -N jobtest -W group_list=<yourgrouphere> -q windfall -l select=1:ncpus=28:mem=168gb:ngpus=1 -l cput=280:0:0 -l walltime=4:0:0 
+```
+Once your node is available, again load the Photoscan-pro module
+
+```
+module load photoscan-pro/1/1.4.3
 ```
 
-[UA HPC Visualization](https://docs.hpc.arizona.edu/display/UAHPC/Visualization)
+This time you're going to start Photoscan-pro as a `node`, connecting it back to the Server you set up in the last step. In this example, its connecting to a server running on `i8n21` using the default port number. We are also setting the `--root` drive space on the HPC's shared `/xdisk`. 
+
+``` 	
+photoscan.sh --node --dispatch i8n21.ocelote.hpc.arizona.edu --capability any --cpu_enable 1 --gpu_mask 1 --root /xdisk/$USER
+
+```
+You can go back to the terminal window where you're running the Server to see if your node has connected:
+
+where `xx.xxx.xxx.xxx` is the public IP address of the GPU worker node. 
+
+```
+Starting Network Server
+Agisoft PhotoScan Professional Version: 1.4.3 build 6488 (64 bit)
+Platform: Linux
+CPU: Intel(R) Xeon(R) CPU E5-2695 v3 @ 2.30GHz (server)
+CPU family: 6 model: 63 signature: 306F2h
+RAM: 188.6 GB
+binding socket: family=AF_INET (IPv4) type=SOCK_STREAM protocol=IPPROTO_TCP
+binding socket: family=AF_INET (IPv4) type=SOCK_STREAM protocol=IPPROTO_TCP
+waiting for incoming connections...waiting for incoming connections...
+
+[xx.xxx.xxx.xxx:55444] connected
+
+```
+
+### Step 5: Mounting the `/xdisk` 
+
+To work on data with the Photoscan-Pro Network configuration, your data must be on a shared file system.
+
+In our example, we're using the UA HPC's `/xdisk` 
+
+If you're running a Remote Desktop from the HPC system, you should have the `/xdisk` mounted in your desktop already. If you're connecting your Photoscan-Pro GUI from another desktop server, you'll need to mount the `/xdisk`. 
+
+For Ubuntu Linux we recommend using [SSH Fuse Mount File System](https://www.digitalocean.com/community/tutorials/how-to-use-sshfs-to-mount-remote-file-systems-over-ssh) 
+
+where `$USER` is your NetID:
+
+```
+sshfs -o sshfs_debug $USER@filexfer.hpc.arizona.edu:/xdisk/$USER /xdisk/$USER
+```
+
+You will be queried to enter your UA `ssh` key and password.
