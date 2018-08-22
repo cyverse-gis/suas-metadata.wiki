@@ -14,17 +14,17 @@ Documentation for the CyVerse sUAS metadata project.
 
 * [ ] TACC `abaco` reactors 
 
-* [ ] NEON Data Portal API Integration
+* [x] NEON Data Portal API Integration
 
-* [ ] NEON JSON Indexing 
+* [x] NEON JSON Indexing 
 
 * [ ] Jupyter Notebooks
 
 * [ ] WebODM integration
 
-* [ ] Agisoft Photoscan Floating License integration
+* [x] Agisoft Photoscan Floating License integration
 
-* [ ] R Shiny Apps
+* [x] R Shiny Apps
 
 # Timeline
 
