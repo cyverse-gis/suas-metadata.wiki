@@ -152,7 +152,9 @@ Enter the node ID of the Photoscan Network Server, e.g. `i8n21`, followed by the
 
 If you've started everything on the default ports, leave these and change nothing.
 
-If you're going to use multiple GPU nodes, you can turn on **Fine Task Distribution** options. 
+Select the `/xdisk/username` where your projects are saved on the HPC shared file system.
+
+If you're going to use multiple GPU nodes, you can turn on **Fine-level Task Distribution** options. 
 
 # Step 5: Mounting the `/xdisk` 
 
