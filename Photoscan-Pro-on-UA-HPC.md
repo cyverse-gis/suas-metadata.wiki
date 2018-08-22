@@ -55,7 +55,7 @@ This server will orchestrate the jobs between the Graphic User Interface running
 Note, I'm selecting the `-q standard` priority job queue. We cannot risk this server node being taken away by the scheduler (by a higher priority job request) during network processing.
 
 ```
-qsub -X -I -N photoscan-server-node-1 -m bea -W group_list=<yourgrouname> -q standard -l select=1:ncpus=2:mem=16gb -l cput=48:0:0 -l walltime=24:0:0
+qsub -X -I -N photoscan-server-node-1 -m bea -W group_list=<yourgroupname> -q standard -l select=1:ncpus=2:mem=16gb -l cput=48:0:0 -l walltime=24:0:0
 ```
 
 After a moment something like the folowing will be returned:
@@ -138,7 +138,23 @@ waiting for incoming connections...waiting for incoming connections...
 
 ```
 
-### Step 5: Mounting the `/xdisk` 
+Step 4: Connecting your GUI to the Server
+
+You probably want to run Photoscan graphically from your Desktop, or from a Remote Desktop. That way you can actually see what the models look like that you're generating.
+
+Start Photoscan how you normally do on your desktop.
+
+Go to the **Tools -> Preferences -> Network**
+
+Check the box for Network Processing. 
+
+Enter the node ID of the Photoscan Network Server, e.g. `i8n21`, followed by the `ocelote.hpc.arizona.edu` 
+
+If you've started everything on the default ports, leave these and change nothing.
+
+If you're going to use multiple GPU nodes, you can turn on **Fine Task Distribution** options. 
+
+# Step 5: Mounting the `/xdisk` 
 
 To work on data with the Photoscan-Pro Network configuration, your data must be on a shared file system.
 
