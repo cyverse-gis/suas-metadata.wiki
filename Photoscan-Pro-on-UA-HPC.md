@@ -121,20 +121,29 @@ photoscan.sh --node --dispatch i8n21.ocelote.hpc.arizona.edu --capability any --
 ```
 You can go back to the terminal window where you're running the Server to see if your node has connected:
 
-where `xx.xxx.xxx.xxx` is the public IP address of the GPU worker node. 
+(note: this example is from a running job doing dense reconstruction)
 
 ```
-Starting Network Server
+Starting Network Node
 Agisoft PhotoScan Professional Version: 1.4.3 build 6488 (64 bit)
 Platform: Linux
-CPU: Intel(R) Xeon(R) CPU E5-2695 v3 @ 2.30GHz (server)
-CPU family: 6 model: 63 signature: 306F2h
-RAM: 188.6 GB
-binding socket: family=AF_INET (IPv4) type=SOCK_STREAM protocol=IPPROTO_TCP
-binding socket: family=AF_INET (IPv4) type=SOCK_STREAM protocol=IPPROTO_TCP
-waiting for incoming connections...waiting for incoming connections...
+CPU: Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz (server)
+CPU family: 6 model: 79 signature: 406F1h
+RAM: 251.7 GB
+GPU device mask: 1
+CPU enable: yes
+Absolute paths: no
+Base path: /xdisk/username
+connected to 10.140.117.34:5841
+registration accepted
+BuildDepthMaps.buildDepthMaps (27/100): quality = Ultra high, depth filtering = Mild
+loaded depth map partition in 3.28758 sec
+Using device: Tesla P100-PCIE-16GB, 56 compute units, 16276 MB global memory, compute capability 6.0
+  driver version: 9000, runtime version: 5050
+  max work group size 1024
+  max work item sizes [1024, 1024, 64]
+Using CUDA device 'Tesla P100-PCIE-16GB' in concurrent. (2 times)
 
-[xx.xxx.xxx.xxx:55444] connected
 
 ```
 
