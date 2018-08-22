@@ -160,15 +160,15 @@ If you're going to use multiple GPU nodes, you can turn on **Fine-level Task Dis
 
 To work on data with the Photoscan-Pro Network configuration, your data must be on a shared file system.
 
-If you haven'd done so, [create your `/xdisk`](https://docs.hpc.arizona.edu/display/UAHPC/Using+xdisk)
-
 In our example, we're using the UA HPC's `/xdisk` 
 
-If you're running a Remote Desktop from the HPC system, you should have the `/xdisk` mounted in your desktop already. If you're connecting your Photoscan-Pro GUI from another desktop server, you'll need to mount the `/xdisk`. 
+If you haven't done so, [create your `/xdisk`](https://docs.hpc.arizona.edu/display/UAHPC/Using+xdisk) now.
 
-For Ubuntu Linux we recommend using [SSH Fuse Mount File System](https://www.digitalocean.com/community/tutorials/how-to-use-sshfs-to-mount-remote-file-systems-over-ssh) 
+If you're running the GUI from a Remote Desktop on the HPC system, you should have the `/xdisk` mounted in your desktop already. If you're connecting from another desktop server, you'll need to mount the `/xdisk` to that machine. 
 
-where `$USER` is your NetID:
+We recommend using [SSH Fuse Mount File System](https://www.digitalocean.com/community/tutorials/how-to-use-sshfs-to-mount-remote-file-systems-over-ssh).
+
+After you've installed `sshfs` you can connect using these options, where `$USER` is your NetID:
 
 ```
 sshfs -o sshfs_debug $USER@filexfer.hpc.arizona.edu:/xdisk/$USER /xdisk/$USER
