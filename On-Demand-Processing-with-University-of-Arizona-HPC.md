@@ -1,6 +1,6 @@
 # HPC On Demand
 
-The University of Arizona has an [On Demand]() feature for requesting nodes and starting Jupyter Notebooks.
+The University of Arizona has an [On Demand](https://ood.hpc.arizona.edu/) feature for requesting nodes and starting Jupyter Notebooks.
 
 [HPC Manual](https://docs.hpc.arizona.edu/display/UAHPC/Quick+Start) 
 
