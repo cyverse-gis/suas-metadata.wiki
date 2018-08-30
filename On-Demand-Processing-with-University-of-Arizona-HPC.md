@@ -31,7 +31,7 @@ qsub -X -I -N photoscan-worker-node-1 -m bea -W group_list=group_id -q standard 
 ```
 
 ```
-qsub -I -N photoscan-server -m bea -W group_list=group_id -q standard -l select=1:ncpus=2:mem=16gb -l cput=48:0:0 -l walltime=24:0:0
+qsub -I -N photoscan-server -m bea -W group_list=group_id -q standard -l select=1:ncpus=2:mem=16gb -l cput=48:0:0 -l walltime=24:0:0 -l place=pack:shared
 
 ```
 `node-id` is the ID of the name of the node running the server, e.g. `i15n0`, `uanetid` is your nusername space in the `/xdisk`. Also, the Photoscan Network server does not require a GPU.
@@ -44,6 +44,10 @@ photoscan.sh --server --dispatch <node-id>.ocelote.hpc.arizona.edu --control <no
 ## GPU Nodes
 
 Enable a GPU node for both CPU and GPU processing:
+
+```
+ qsub -X -I -N photoscan-worker-node-1 -m bea -W group_list=tswetnam -q windfall -l select=1:ncpus=28:mem=188gb:ngpus=1 -l cput=280:0:0 -l walltime=24:0:0
+```
 
 ```
 module load photoscan-pro
