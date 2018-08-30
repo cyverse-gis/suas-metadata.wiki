@@ -55,7 +55,7 @@ This server will orchestrate the jobs between the Graphic User Interface running
 Note, I'm selecting the `-q standard` priority job queue. We cannot risk this server node being taken away by the scheduler (by a higher priority job request) during network processing.
 
 ```
-qsub -X -I -N photoscan-server-node-1 -m bea -W group_list=<yourgroupname> -q standard -l select=1:ncpus=2:mem=16gb -l cput=48:0:0 -l walltime=24:0:0
+qsub -X -I -N photoscan-server-node-1 -m bea -W group_list=<yourgroupname> -q standard -l select=1:ncpus=2:mem=16gb -l cput=48:0:0 -l walltime=24:0:0 -l place=pack:shared
 ```
 
 After a moment something like the folowing will be returned:
