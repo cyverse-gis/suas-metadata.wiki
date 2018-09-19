@@ -4,6 +4,10 @@ The University of Arizona has an [On Demand](https://ood.hpc.arizona.edu/) featu
 
 [HPC Manual](https://docs.hpc.arizona.edu/display/UAHPC/Quick+Start) 
 
+## Desktop
+
+On Demand now offers a noVNC desktop, but the OpenGL integration with VirtualGL has not been set up.
+
 ## Terminal
 
 You can use the Ocelote terminal from the browser tab - this is one way to submit job requests, but be careful as the browser tab may become locked doing the Photoscan processing. 
