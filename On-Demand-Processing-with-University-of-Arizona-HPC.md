@@ -50,7 +50,7 @@ photoscan.sh --server --dispatch <node-id>.ocelote.hpc.arizona.edu --control <no
 Enable a GPU node for both CPU and GPU processing:
 
 ```
- qsub -X -I -N photoscan-worker-node-1 -m bea -W group_list=tswetnam -q windfall -l select=1:ncpus=28:mem=188gb:ngpus=1 -l cput=280:0:0 -l walltime=24:0:0
+ qsub -X -I -N photoscan-worker-node-1 -m bea -W group_list=group_id -q windfall -l select=1:ncpus=28:mem=188gb:ngpus=1 -l cput=280:0:0 -l walltime=24:0:0
 ```
 
 ```
