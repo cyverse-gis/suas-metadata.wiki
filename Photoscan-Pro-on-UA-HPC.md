@@ -77,7 +77,7 @@ module load photoscan-pro/1/1.4.3
 Last, start Photoscan as a headless Server process (we're going to connect graphically to this server using our Remote Desktop)
 
 ```
-photoscan.sh --server --dispatch i8n21.ocelote.hpc.arizona.edu --control i8n21.hpc.arizona.edu --root /xdisk/$USER
+photoscan.sh --server --dispatch i8n21.ocelote.hpc.arizona.edu --control i8n21.ocelote.hpc.arizona.edu --root /xdisk/$USER
 ```
 If successful, you should see verbose output which looks like this:
 
@@ -105,7 +105,7 @@ This time, you're going to request a GPU node using the `qsub` or a bash script 
 `-q windfall` is the un-charged priority queue, this will not cost you any hours on your monthly allocation. Unless you're in a real time crunch to get your models built, `windfall` should be used. 
 
 ```
-qsub -I -X -N jobtest -W group_list=<yourgrouphere> -q windfall -l select=1:ncpus=28:mem=168gb:ngpus=1 -l cput=280:0:0 -l walltime=4:0:0 
+qsub -I -X -N jobtest -W group_list=<yourgrouphere> -q windfall -l select=1:ncpus=28:mem=168gb:ngpus=1 -l cput=280:0:0 -l walltime=10:0:0 
 ```
 Once your node is available, again load the Photoscan-pro module
 
