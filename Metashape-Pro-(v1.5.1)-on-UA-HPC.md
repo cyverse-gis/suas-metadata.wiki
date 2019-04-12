@@ -15,6 +15,23 @@ ssh -X $USER@hpc.arizona.edu
 ocelote -X
 ```
 
+``
+#Request GPU interactive node (with -X display)
+qsub -X -I -N metashape-singularity -m bea -W group_list=tswetnam -q standard -l select=1:ncpus=28:mem=168gb:ngpus=1 -l cput=672:0:0 -l walltime=48:0:0
+```
+
+Wait a minute or ten, until the node becomes available.
+
+### Mount the remote disk on the HPC
+
+Before I can process the images, I need to move them over to the HPC `/xdisk/username` directory so that they can be seen and accessed by the HPC  nodes
+
+```
+sshfs -o sshfs_debug $USER@filexfer.hpc.arizona.edu:/xdisk/$USER /xdisk/$USER
+```
+
+# Running the container
+
 ```
 module load singularity/3/3.1 
 
