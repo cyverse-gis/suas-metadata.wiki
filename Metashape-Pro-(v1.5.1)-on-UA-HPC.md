@@ -15,7 +15,7 @@ ssh -X $USER@hpc.arizona.edu
 ocelote -X
 ```
 
-``
+```
 #Request GPU interactive node (with -X display)
 qsub -X -I -N metashape-singularity -m bea -W group_list=tswetnam -q standard -l select=1:ncpus=28:mem=168gb:ngpus=1 -l cput=672:0:0 -l walltime=48:0:0
 ```
