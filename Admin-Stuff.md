@@ -20,4 +20,4 @@ In the `suas-metadata/Calliope/src/main/java/controller/CalliopeViewController.j
 //esConnectionManager.nukeAndRecreateSitesIndex();
 ```
 
-By uncommenting a line, building the program using the `mvn -U compile package` option, and then 
+By uncommenting a line, building the program using the `mvn -U compile package` option, and then logging in as an Administrator, the changes will be executed on the server side running the Elastic Search.
