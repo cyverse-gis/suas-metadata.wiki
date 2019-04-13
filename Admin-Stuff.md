@@ -6,6 +6,15 @@ https://www.baeldung.com/java-home-on-windows-7-8-10-mac-os-x-linux
 
 https://openjfx.io/openjfx-docs/#install-javafx
 
+# Working on the repository
+
+```
+cd
+git clone https://github.com/cyverse-gis/suas-metadata
+cd ~/suas-metadata/Calliope
+java -jar prebuilt/Calliope*
+```
+
 # Administrator tasks
 
 ## Destroying and Recreating Indexes
