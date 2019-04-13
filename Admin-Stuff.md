@@ -2,6 +2,10 @@
 
 To build the program from source, you need to install Java (v8+), JavaFX (v12+), and Apache Maven.
 
+https://www.baeldung.com/java-home-on-windows-7-8-10-mac-os-x-linux
+
+https://openjfx.io/openjfx-docs/#install-javafx
+
 # Administrator tasks
 
 ## Destroying and Recreating Indexes
