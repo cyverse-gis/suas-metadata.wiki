@@ -30,7 +30,9 @@ Before I can process the images, I need to move them over to the HPC `/xdisk/use
 sshfs -o sshfs_debug $USER@filexfer.hpc.arizona.edu:/xdisk/$USER /xdisk/$USER
 ```
 
-# Running the container
+# Running the container on the HPC
+
+In a terminal window on the HPC, load Singularity
 
 ```
 module load singularity/3/3.1 
