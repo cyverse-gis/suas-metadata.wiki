@@ -58,5 +58,5 @@ singularity exec metashape.sif /opt/metashape-pro/metashape.sh --server --dispat
 Start Singularity as a worker node on the HPC
 
 ```
-singularity exec metashape.sif /opt/metashape-pro/metashape.sh --node --dispatch <host-server> --capability any --cpu_enable 1 --gpu_mask 1 --root /xdisk/$USER --platform offscreen
+singularity exec metashape.sif /opt/metashape-pro/metashape.sh --node --server <host-server> --capability any --cpu_enable 1 --gpu_mask 1 --root /xdisk/$USER --platform offscreen
 ```
