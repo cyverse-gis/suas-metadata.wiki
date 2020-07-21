@@ -52,7 +52,7 @@ module load cuda10
 I can then run Metashape using Singularity expressions:
 
 ```
-singularity exec metashape.sif /opt/metashape-pro/metashape.sh --server --dispatch ${HOSTNAME}.ocelote.hpc.arizona.edu --control ${HOSTNAME}.ocelote.hpc.arizona.edu --root /xdisk/$USER
+singularity exec metashape.sif /opt/metashape-pro/metashape.sh --server --host ${HOSTNAME} --root /xdisk/$USER
 ```
 
 Start Singularity as a worker node on the HPC
