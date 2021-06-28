@@ -78,7 +78,16 @@ sudo apt-get update
 sudo apt-get install -y sshfs
 ```
 
-`fuse-sshfs` fuse mounts your `/xdisk/<username>` space to the HPC `/xdisk/<username>`:
+Install `sshfs` on Mac OS X
+
+```
+brew install sshfs
+```
+
+You will have to add permissions to the `sshfs` program in your Mac OS X Security & Privacy configuration before this will work.
+  
+
+The `fuse-sshfs` fuse mounts your `/xdisk/<username>` space to the HPC `/xdisk/<username>`:
 
 ```
 sshfs -o sshfs_debug $USER@filexfer.hpc.arizona.edu:/xdisk/$USER /xdisk/$USER
