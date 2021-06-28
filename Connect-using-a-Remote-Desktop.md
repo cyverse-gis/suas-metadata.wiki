@@ -16,7 +16,8 @@ Mac OS X uses true terminals, so an `ssh` connection can be made from Terminal o
 
 Windows 10 requires you to install Ubuntu Subsystem for Linux, or to connect through VS Code. 
 
-## Singularity
+# Singularity on HPC
+
 
 ```
 module load singularity
