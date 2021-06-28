@@ -126,24 +126,25 @@ qsub -X -I -N metashape-singularity -m bea -W group_list=tswetnam -q standard -l
 
 Wait a minute (or ten) until the worker node becomes available and your prompt changes to show that you're off the login now and now on the processing node. 
 
-# Run the container on the HPC
+## Using Singularity
 
-In a terminal window on the HPC, load Singularity
+In a terminal window on the HPC, load Singularity (v3.7.*) and CUDA (11.*)
 
 ```
 module load singularity
-module load cuda
+module load cuda11
 ```
 
-I can then run Metashape using Singularity expressions:
-
-Running the host from HPC (not suggested)
-```
-singularity exec -nv metashape.sif /opt/metashape-pro/metashape.sh --server --host ${HOSTNAME} --root /xdisk/$USER
-```
-
-Start Singularity as a worker node on the HPC
+Remember, running the Host from HPC not suggested because of potentially being preempted.
 
 ```
-singularity exec -nv metashape.sif /opt/metashape-pro/metashape.sh --node --host <host-server-IP> --capability any --root /xdisk/$USER --platform offscreen
+
+singularity exec --nv agisoft-metashape.sif /opt/metashape-pro/metashape.sh --server --host ${HOSTNAME} --root /xdisk/$USER
+```
+
+Start Singularity as a worker node on HPC or cloud
+
+```
+
+singularity exec --nv agisoft-metashape.sif /opt/metashape-pro/metashape.sh --node --host <host-server-IP> --capability any --root /xdisk/$USER --platform offscreen
 ```
