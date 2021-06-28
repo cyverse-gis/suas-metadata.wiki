@@ -55,21 +55,21 @@ Once the server is running, it will wait for connections to other processing nod
 
 If you have the Monitor running, you will see the same logs that are echoed in the terminal in the Monitor console. 
 
-### Mount the `/xdisk` on your server to the HPC `xdisk` system
+### Move images and project files to the HPC file system
 
-We're going to do a little bit of magic to make our project files and images visible across the different machines. The UA HPC has a shared file system, on which you can create your own `/xdisk` scratch space. 
+This can be accomplished via a couple different methods:
+ 
+https://public.confluence.arizona.edu/display/UAHPC/Transferring+Files
 
-First, we need to add our images to the HPC. This can be accomplished via a couple different methods: 
+The files for processing must be on the HPC file system to conduct the network processing. 
 
-(1) CyberDuck
+### Mount your `/xdisk` space to your Metashape server
 
-(2) `scp`
+We're going to do a little bit of magic here to make our project files and images visible across the different machines. 
 
-(3) CyVerse iRODS iCommands
+The UA HPC has a shared file system, on which you can create your own `/xdisk` scratch space. 
 
-
-
-Specifically, we want to put all of our images and our Metashape project file into the `/xdisk/username` directory so that they can be seen and accessed by the processing nodes.
+Specifically, we want to put all of our images and our Metashape project file into the `/xdisk/<username>` directory so that they can be seen and accessed by the processing nodes and by Metashape on our local computers.
 
 Install `sshfs` on Linux
 
@@ -78,13 +78,12 @@ sudo apt-get update
 sudo apt-get install -y sshfs
 ```
 
-I use a `fuse-sshfs` mount to do this from my 'server' machine which is controlling the job to the HPC:
+`fuse-sshfs` fuse mounts your `/xdisk/<username>` space to the HPC `/xdisk/<username>`:
 
 ```
 sshfs -o sshfs_debug $USER@filexfer.hpc.arizona.edu:/xdisk/$USER /xdisk/$USER
 ```
-
-This should echo
+If you have DUO or dual-factor authentication it will ask you for a `push` or text message after you've entered your UA Net ID password
 
 # Request processing nodes on the HPC
 
@@ -93,13 +92,13 @@ This should echo
 ```
 ssh $USER@hpc.arizona.edu
 #select puma, ocelote, or elgato
-ocelote 
+puma
 ```
 
 For Puma with Slurm:
 
 ```
-
+srun --nodes=1 --ntasks-per-node=2 --mem-per-cpu=4GB --time=01:00:00 --job-name=metashape-worker1 --account=<accountID> --partition=standard --gres=gpu:1 --pty bash -i
 ```
 
 For Ocelote with PBS:
