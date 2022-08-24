@@ -1,12 +1,22 @@
 # On your local computer
 
+## Install Metashape
+
+```
+# linux OS Metashape-Pro IDE
+wget https://s3-eu-west-1.amazonaws.com/download.agisoft.com/metashape-pro_1_8_4_amd64.tar.gz
+
+# python module linux
+wget https://s3-eu-west-1.amazonaws.com/download.agisoft.com/Metashape-1.8.4-cp35.cp36.cp37.cp38-abi3-macosx_11_0_universal2.macosx_10_13_x86_64.whl
+```
+
 ## Agisoft Metashape Floating Licenses
 
 Using Agisoft Metashape [v1.7.3](https://www.agisoft.com/downloads/installer/) for Linux and Mac OS X.
 
 Agisoft requires you to have a valid license to their product. You can have single-seat licenses, or you can do what we're showing here - using a `server.lic` file to access floating licenses that you 'checkout' every time you start the program on a computer. You can run multiple instances of the Metashape GUI or network configuration on a single computer with a single license. 
 
-We have 20 floating licenses which require you to be on the [UA VPN](https://vpn.arizona.edu) or physically on the UA campus internal network. 
+We have 30 floating licenses which require you to be on the [UA VPN](https://vpn.arizona.edu) or physically on the UA campus internal network. 
 
 ## Start the Metashape GUI on your local computer
 
